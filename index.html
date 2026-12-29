@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0c10">
+<meta name="description" content="Download the games and Minecraft mods from the channel. Get the files, check compatibility and find out how to play.">
+<title>Oomph — Games &amp; Mods</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script src="assets.js" defer></script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<header><div class="wrap row">
+<a class="brand" href="./"><img src="mark.svg" width="39" height="33" alt=""><span>Oomph</span></a>
+<nav><a href="#library">Downloads</a><button data-guide>Install guide</button></nav>
+<a class="channel" hidden target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 18" width="21" height="18" aria-hidden="true"><rect x="0" y="1" width="24" height="16" fill="#ff2245" rx="5"/><path d="M10 5v8l7-4" fill="white"/></svg>YouTube <span aria-hidden="true">↗</span></a>
+</div></header>
+<main>
+<section class="feature" aria-label="Featured downloads">
+<div id="scene" aria-hidden="true"></div>
+<div class="wrap">
+<div id="focus" aria-live="polite"></div>
+<div class="slider row"><div class="dots row"></div><button aria-label="Previous feature" id="prev"></button><button aria-label="Next feature" id="next"></button></div>
+</div>
+</section>
+<section class="wrap" id="library">
+<div class="heading row"><h2>Downloads</h2><div class="filters row" aria-label="Filter downloads" role="group"><button aria-pressed="true" data-filter="all">All</button><button data-filter="game">Games</button><button data-filter="mod">Minecraft mods</button></div></div>
+<div id="grid"></div>
+</section>
+</main>
+<footer class="wrap row"><span>Unofficial Minecraft mods. No affiliation with Mojang or Microsoft.</span><button data-guide>Install guide</button></footer>
+<dialog aria-labelledby="heading"><button id="close" aria-label="Close">×</button><div id="body"></div></dialog>
+<noscript>Enable JavaScript to browse these downloads.</noscript>
+</body></html>
