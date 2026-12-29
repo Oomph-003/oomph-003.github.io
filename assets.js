@@ -11,6 +11,10 @@ const assets = {
     391618917,
     "6ab16f7f069c2ca3aa09ed8bab086a3d755fc2a7e1824cdc5aa20cabd9e10e96"
   ],
+  "Sit-With-Her-Windows.zip": [
+    425324005,
+    "540a49c671c8deb806bdebf6e957263a7f95f38bcd7bd90ebf3f46d7f0eb7190"
+  ],
   "Undertone-1.0.1.jar": [
     289153,
     "072c3da19531c0765c89e4d08a77c70a4f00a057f71ae7d6a9791c4c426dc4dd"

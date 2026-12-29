@@ -14,6 +14,9 @@ const projects = [
   {id:'byssal', name:'Byssal', type:'mod', maker:'Claude', file:'Byssal-1.0.0.jar', version:'1.0.0',
    tag:'Deep ocean', intro:'Follow the strange signs along the shore. Something enormous is moving in the deep.',
    tip:'Try seed 593925. Head east to the shore and follow the beach south. Look for clues before you set sail.'},
+  {id:'sit', name:'Sit With Her', type:'game', maker:'Claude', file:'Sit-With-Her-Windows.zip',
+   tag:'Horror', intro:'Spend one night in a dark house with someone under a sheet. Read the card on the door. Everything on it is true.',
+   tip:'Extract to a short path such as C:\\Games. This build is unsigned. Contains death, a dead body, being followed and a sense of suffocation. Progress is not saved when you quit.', exe:'SitWithHer.exe'},
   {id:'bell', name:'Bell Nine', type:'game', maker:'ChatGPT', file:'Bell-Nine-Windows.zip',
    tag:'Horror', intro:'Descend in a diving bell to find your missing sister. In the dark, every breath counts.',
    tip:'Expect flickering lights and sudden sounds. Closing the game clears checkpoints. Use E to interact and hold the right mouse button to focus your lamp.', exe:'Bell.exe'}
@@ -65,7 +68,7 @@ function openPanel(p){
   <h2 id="heading">${p.name}</h2><p>${p.intro}</p><div class="meta row">${label(p)}<i></i>${size(p)}</div>
   <h3>How to play</h3>${p.exe?game(p.exe):mods}<p class="tip">${p.tip}</p>
   <details><summary>File name and SHA-256</summary><code>${p.file}<br>${assets[p.file][1]}</code></details>${download(p)}`
-  : `<h2 id="heading">Install guide</h2><h3>Minecraft mods</h3>${mods}<h3>Windows games</h3>${game('Getaway.exe or Bell.exe')}`;
+  : `<h2 id="heading">Install guide</h2><h3>Minecraft mods</h3>${mods}<h3>Windows games</h3>${game('Getaway.exe, SitWithHer.exe or Bell.exe')}`;
   dialog.showModal();
   dialog.scrollTop=0;
 }
