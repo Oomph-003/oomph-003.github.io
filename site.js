@@ -54,10 +54,28 @@ feature(0);
 const order=[...projects.slice(1),projects[0]];
 $('#grid').innerHTML=order.map(p=>`<article data-kind="${p.type}">
   <button class="cover" data-info="${p.id}" aria-label="View ${p.name} details">${art(p)}<span class="badge">${p.type==='mod'?'Minecraft mod':p.tag}</span></button>
-  <div class="copy"><div class="maker"><b class="${p.maker}"></b>${p.maker}</div>
+  <div class="copy"><div class="row"><div class="maker"><b class="${p.maker}"></b>${p.maker}</div>
+  <span class="filesize" data-count-for="${p.file}" title="Downloads of this file on GitHub" hidden></span></div>
   <h3><button data-info="${p.id}">${p.name}</button></h3>
   <div class="row bottom"><div><div class="meta row">${label(p)}</div><div class="filesize">${p.version?'v'+p.version+' · JAR':'ZIP'} · ${size(p)}</div></div>${download(p,true)}</div></div>
 </article>`).join('');
+// A single public release supplies the counts for every card.
+async function showDownloads() {
+  const response = await fetch('https://api.github.com/repos/Oomph-003/oomph-003.github.io/releases/tags/launch', {
+    credentials: 'omit', referrerPolicy: 'no-referrer'
+  });
+  if (!response.ok) return;
+  const release = await response.json();
+  if (!Array.isArray(release.assets)) return;
+  for (const el of document.querySelectorAll('[data-count-for]')) {
+    const count = release.assets.find(asset => asset.name === el.dataset.countFor)?.download_count;
+    if (!Number.isSafeInteger(count) || count < 0) continue;
+    el.textContent = count.toLocaleString('en-US') + (count === 1 ? ' download' : ' downloads');
+    el.hidden = false;
+  }
+}
+showDownloads().catch(() => { /* Leave counts hidden when GitHub is unreachable. */ });
+
 const mods=`<ol><li>Back up existing saves. Create a fresh Minecraft Java 26.4.1 profile with Java 25 and Fabric Loader 0.20.1.</li>
 <li>Close Minecraft. Put <a href="https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/10526160" target="_blank" rel="noopener noreferrer">Fabric API 0.170.1 for 26.4.1</a> and one mod JAR in that profile’s <code>mods</code> folder. Leave both JAR files intact.</li>
 <li>Launch the Fabric profile. Start a new single-player Survival world on Normal. Try each mod in its own profile.</li></ol>`;
