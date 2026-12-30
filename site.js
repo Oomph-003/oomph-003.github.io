@@ -55,7 +55,7 @@ const order=[...projects.slice(1),projects[0]];
 $('#grid').innerHTML=order.map(p=>`<article data-kind="${p.type}">
   <button class="cover" data-info="${p.id}" aria-label="View ${p.name} details">${art(p)}<span class="badge">${p.type==='mod'?'Minecraft mod':p.tag}</span></button>
   <div class="copy"><div class="row"><div class="maker"><b class="${p.maker}"></b>${p.maker}</div>
-  <span class="filesize" data-count-for="${p.file}" title="Downloads of this file on GitHub" hidden></span></div>
+  <span class="filesize" data-count-for="${p.file}" title="GitHub downloads since the counter reset" hidden></span></div>
   <h3><button data-info="${p.id}">${p.name}</button></h3>
   <div class="row bottom"><div><div class="meta row">${label(p)}</div><div class="filesize">${p.version?'v'+p.version+' · JAR':'ZIP'} · ${size(p)}</div></div>${download(p,true)}</div></div>
 </article>`).join('');
@@ -67,9 +67,18 @@ async function showDownloads() {
   if (!response.ok) return;
   const release = await response.json();
   if (!Array.isArray(release.assets)) return;
+  // Count from the reset. Replacement uploads get new GitHub IDs and start from zero.
+  const baseline = new Map([
+    [967913062, 4], // Bell-Nine-Windows.zip
+    [967912907, 4], // Byssal-1.0.0.jar
+    [967916576, 5], // Getaway-Windows.zip
+    [968091314, 4], // Sit-With-Her-Windows.zip
+    [967913021, 6], // Undertone-1.0.1.jar
+  ]);
   for (const el of document.querySelectorAll('[data-count-for]')) {
-    const count = release.assets.find(asset => asset.name === el.dataset.countFor)?.download_count;
-    if (!Number.isSafeInteger(count) || count < 0) continue;
+    const file = release.assets.find(asset => asset.name === el.dataset.countFor);
+    if (!Number.isSafeInteger(file?.download_count) || file.download_count < 0) continue;
+    const count = Math.max(0, file.download_count - (baseline.get(file.id) ?? 0));
     el.textContent = count.toLocaleString('en-US') + (count === 1 ? ' download' : ' downloads');
     el.hidden = false;
   }
