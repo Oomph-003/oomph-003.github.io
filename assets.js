@@ -18,5 +18,13 @@ const assets = {
   "Undertone-1.0.1.jar": [
     289153,
     "072c3da19531c0765c89e4d08a77c70a4f00a057f71ae7d6a9791c4c426dc4dd"
+  ],
+  "Signal-Works-1.0.0.jar": [
+    606399,
+    "705cda849e27056d888a3916522700b5c1b845eb3eb76d597a92b7bb31801661"
+  ],
+  "Foundry-Twelve-1.0.0.jar": [
+    2154825,
+    "5f885ca83b7dd1d1cc3d12f76cacb2e57d39f6383b720a3ce39b0676176b3bc6"
   ]
 };

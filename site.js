@@ -5,6 +5,12 @@ const releases = host.endsWith('.github.io')
   ? 'https://github.com/' + host.split('.')[0] + '/' + (repo && repo !== 'index.html' ? repo : host) + '/releases/download/launch/'
   : 'files/';
 const projects = [
+  {id:'signalworks', name:'Signal Works', type:'mod', maker:'ChatGPT', file:'Signal-Works-1.0.0.jar', version:'1.0.0',
+   tag:'Gun mod', intro:'Choose a weapon in the armoury, head to its firing bay and see how many moving targets you can hit.',
+   tip:'Use /gunrange create on empty ground in a fresh Superflat world. Type /gunrange loadout for gear or /gunrange targets to start moving targets.'},
+  {id:'foundry', name:'Foundry Twelve', type:'mod', maker:'Claude', file:'Foundry-Twelve-1.0.0.jar', version:'1.0.0',
+   tag:'Gun mod', intro:'Try twelve guns on the proving grounds. Tune your favourite at the gunsmith and test it in slow motion.',
+   tip:'Leave about 60 × 110 blocks clear in a new Superflat world. Type /gunrange create, then /gunrange loadout. Use /gunrange slowmo for slow motion.'},
   {id:'getaway', name:'Getaway', type:'game', maker:'Claude', file:'Getaway-Windows.zip',
    tag:'Open world', intro:'Grab a car, take a job and lose the cops in a city that stretches from the beach strip to the old town.',
    tip:'Requires Windows 10 or 11 (64-bit) and DirectX 12. This build is unsigned. Check the file source before opening. Contains gun violence.', exe:'Getaway.exe'},
@@ -87,7 +93,7 @@ showDownloads().catch(() => { /* Leave counts hidden when GitHub is unreachable.
 
 const mods=`<ol><li>Back up existing saves. Create a fresh Minecraft Java 26.4.1 profile with Java 25 and Fabric Loader 0.20.1.</li>
 <li>Close Minecraft. Put <a href="https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/10526160" target="_blank" rel="noopener noreferrer">Fabric API 0.170.1 for 26.4.1</a> and one mod JAR in that profile’s <code>mods</code> folder. Leave both JAR files intact.</li>
-<li>Launch the Fabric profile. Start a new single-player Survival world on Normal. Try each mod in its own profile.</li></ol>`;
+<li>Launch the Fabric profile. For ocean mods, start a new Survival world on Normal. For gun mods, use a new Creative Superflat world with commands enabled. Try each mod in its own profile.</li></ol>`;
 function game(exe){return `<ol><li>Save the ZIP on a 64-bit Windows PC. Right-click it and choose <strong>Extract All</strong>.</li><li>Open the extracted folder and run <strong>${exe}</strong>. Keep the folders beside it in place. No Unreal Editor needed.</li></ol>`}
 const dialog=$('dialog');
 function openPanel(p){
